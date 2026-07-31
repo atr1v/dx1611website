@@ -1,0 +1,174 @@
+<HTML><!DOCTYPE html>
+<html>
+<head>
+    <title>Library Book Management</title>
+</head>
+<body style="background-image: url('AdobeStock_872329145-copy.jpeg'); background-size: cover; background-attachment: fixed; font-family: Arial, sans-serif; color: white; text-shadow: 1px 1px 2px black;">
+
+    <h1>The ATRVD Library</h1>
+
+    <div id="menu">
+        <button type="button" onclick="DisplayAllBooks()">1. Display All Books</button>
+        <button type="button" onclick="DisplayAvailableBooks()">2. Display Available Books</button>
+        <button type="button" onclick="SearchBook()">3. Search for a Book</button>
+        <button type="button" onclick="BorrowBook()">4. Borrow a Book</button>
+        <button type="button" onclick="ReturnBook()">5. Return a Book</button>
+    </div>
+
+    <hr>
+
+    <div id="results_area">
+        <p>Please select an option above.</p>
+    </div>
+
+<script>
+
+var libraryList = [
+
+    { title: "The Great Gatsby", total: 5, borrowed: 1, image: "https://covers.openlibrary.org/b/isbn/9780743273565-S.jpg" },
+    { title: "Sapiens: A Brief History of Humankind", total: 12, borrowed: 6, image: "https://covers.openlibrary.org/b/isbn/9780062316097-S.jpg" },
+    { title: "1984............", total: 8, borrowed: 4, image: "https://covers.openlibrary.org/b/isbn/9780451524935-S.jpg" },
+    { title: "The Diary of a Young Girl", total: 8, borrowed: 3, image: "https://covers.openlibrary.org/b/isbn/9780553296983-S.jpg" },
+    { title: "The Hobbit", total: 12, borrowed: 10, image: "https://covers.openlibrary.org/b/isbn/9780547928227-S.jpg" },
+    { title: "Educated", total: 5, borrowed: 2, image: "https://covers.openlibrary.org/b/isbn/9780399590504-S.jpg" },
+    { title: "To Kill a Mockingbird", total: 6, borrowed: 2, image: "https://covers.openlibrary.org/b/isbn/9780060935467-S.jpg" },
+    { title: "Thinking, Fast and Slow", total: 6, borrowed: 4, image: "https://covers.openlibrary.org/b/isbn/9780374533557-S.jpg" },
+    { title: "Harry Potter and the Philosopher's Stone", total: 15, borrowed: 14, image: "https://covers.openlibrary.org/b/isbn/9781408855652-S.jpg" },
+    { title: "Atomic Habits", total: 20, borrowed: 18, image: "https://covers.openlibrary.org/b/isbn/9781847941831-S.jpg" },
+    { title: "The Catcher in the Rye", total: 4, borrowed: 0, image: "https://covers.openlibrary.org/b/isbn/9780316769488-S.jpg" },
+    { title: "A Brief History of Time", total: 7, borrowed: 2, image: "https://covers.openlibrary.org/b/isbn/9780553380163-S.jpg" },
+    { title: "Pride and Prejudice", total: 7, borrowed: 3, image: "https://covers.openlibrary.org/b/isbn/9780141439518-S.jpg" },
+    { title: "The Immortal Life of Henrietta Lacks", total: 4, borrowed: 0, image: "https://covers.openlibrary.org/b/isbn/9781400052189-S.jpg" },
+    { title: "Brave New World", total: 5, borrowed: 5, image: "https://covers.openlibrary.org/b/isbn/9780060850524-S.jpg" },
+    { title: "Quiet: The Power of Introverts", total: 9, borrowed: 5, image: "https://covers.openlibrary.org/b/isbn/9780307352156-S.jpg" },
+    { title: "Fahrenheit 451", total: 9, borrowed: 2, image: "https://covers.openlibrary.org/b/isbn/9781451673319-S.jpg" },
+    { title: "The Selfish Gene", total: 5, borrowed: 1, image: "https://covers.openlibrary.org/b/isbn/9780199291151-S.jpg" },
+    { title: "The Alchemist", total: 10, borrowed: 1, image: "https://covers.openlibrary.org/b/isbn/9780062315007-S.jpg" },
+    { title: "Becoming", total: 10, borrowed: 7, image: "https://covers.openlibrary.org/b/isbn/9781524763138-S.jpg" }
+
+];
+
+ function DisplayAllBooks() {
+        var output = "<h2>All Books in Library</h2>";
+        
+        for(var i = 0; i < libraryList.length; i++) {
+            var available = libraryList[i].total - libraryList[i].borrowed;
+
+            output = output + '<div style="background-color: rgba(255, 255, 255, 0.9); padding: 10px; margin-bottom: 10px; border-radius: 5px; color: black; text-shadow: none; display: inline-block;">';
+            output = output + '<img src="' + libraryList[i].image + '" style="width: 50px; height: 70px; margin-right: 10px; border: 1px solid #ccc; float: left;" onerror="this.onerror=null;this.src=\'https://placehold.co/50x70?text=No+Img\'">';
+            
+            output = output + "<b>Book Name:</b> " + libraryList[i].title + "<br>";
+            output = output + "Total Copies: " + libraryList[i].total + "<br>";
+            output = output + "Copies Borrowed: " + libraryList[i].borrowed + "<br>";
+            output = output + "Available: <span style='font-weight: bold; color: " + (available > 0 ? 'green' : 'red') + "'>" + available + "</span><br>";
+            output = output + '</div><br style="clear: both;">';
+            output = output + "<hr>"; 
+        }
+
+        document.getElementById("results_area").innerHTML = output;
+    }
+
+    function DisplayAvailableBooks() {
+        var output = "<h2>Books Available for Borrowing</h2>";
+
+        for(var i = 0; i < libraryList.length; i++) {
+            var available = libraryList[i].total - libraryList[i].borrowed;
+
+            if(available > 0) {
+                output = output + '<div style="background-color: rgba(255, 255, 255, 0.9); padding: 10px; margin-bottom: 10px; border-radius: 5px; color: black; text-shadow: none; display: inline-block;">';
+                output = output + '<img src="' + libraryList[i].image + '" style="width: 50px; height: 70px; margin-right: 10px; border: 1px solid #ccc; float: left;" onerror="this.onerror=null;this.src=\'https://placehold.co/50x70?text=No+Img\'">';
+                
+                output = output + "<b>Book Name:</b> " + libraryList[i].title + "<br>";
+                output = output + "Total Copies: " + libraryList[i].total + "<br>";
+                output = output + "Copies Borrowed: " + libraryList[i].borrowed + "<br>";
+                output = output + "Available: <span style='font-weight: bold; color: green'>" + available + "</span><br>";
+                output = output + '</div><br style="clear: both;">';
+                output = output + "<hr>";
+            }
+        }
+
+        document.getElementById("results_area").innerHTML = output;
+    }
+
+    function SearchBook() {
+        var searchName = prompt("Enter the book name to search:");
+        
+        if(searchName == null || searchName == "") {
+            alert("Search cancelled or empty.");
+            return;
+        }
+
+        var output = "<h2>Search Results</h2>";
+        var found = false; 
+
+        for(var i = 0; i < libraryList.length; i++) {
+            if(libraryList[i].title.toLowerCase() == searchName.toLowerCase()) {
+                var available = libraryList[i].total - libraryList[i].borrowed;
+
+                output = output + '<div style="background-color: rgba(230, 255, 230, 0.9); padding: 10px; margin-bottom: 10px; border-radius: 5px; color: black; text-shadow: none; display: inline-block;">';
+                output = output + '<img src="' + libraryList[i].image + '" style="width: 50px; height: 70px; margin-right: 10px; border: 1px solid #ccc; float: left;" onerror="this.onerror=null;this.src=\'https://placehold.co/50x70?text=No+Img\'">';
+
+                output = output + "<b>Found:</b> " + libraryList[i].title + "<br>";
+                output = output + "Total: " + libraryList[i].total + "<br>";
+                output = output + "Available: <span style='font-weight: bold; color: " + (available > 0 ? 'green' : 'red') + "'>" + available + "</span><br>";
+                output = output + '</div><br style="clear: both;">';
+                
+                found = true;
+            }
+        }
+
+        if(found == false) {
+            output = output + "Sorry, book not found: " + searchName;
+        }
+
+        document.getElementById("results_area").innerHTML = output;
+    }
+
+    function BorrowBook() {
+        var bookToBorrow = prompt("Enter the name of the book to borrow:");
+        if(bookToBorrow == null || bookToBorrow == "") { 
+            alert("Search cancelled or empty.");
+            return;
+         }
+        var found = false;
+        for(var i = 0; i < libraryList.length; i++) {
+            if(libraryList[i].title.toLowerCase() == bookToBorrow.toLowerCase()) {
+                found = true;
+                var available = libraryList[i].total - libraryList[i].borrowed;
+                if(available > 0) {
+                    libraryList[i].borrowed = libraryList[i].borrowed + 1;
+                    alert("You have successfully borrowed: " + libraryList[i].title);
+                    DisplayAllBooks(); 
+                } else {
+                    alert("Sorry, no copies available for: " + libraryList[i].title);
+                }
+            }
+        }
+        if(found == false) { alert("Book not found in library."); }
+    }
+
+    function ReturnBook() {
+        var bookToReturn = prompt("Enter the name of the book to return:");
+        if(bookToReturn == null || bookToReturn == "") { 
+            alert("Search cancelled or empty.");
+            return;
+         }
+        var found = false;
+        for(var i = 0; i < libraryList.length; i++) {
+            if(libraryList[i].title.toLowerCase() == bookToReturn.toLowerCase()) {
+                found = true;
+                if(libraryList[i].borrowed > 0) {
+                    libraryList[i].borrowed = libraryList[i].borrowed - 1;
+                    alert("You have returned: " + libraryList[i].title);
+                    DisplayAllBooks();
+                } else {
+                    alert("Error: We have all copies. Are you sure you borrowed this?");
+                }
+            }
+        }
+        if(found == false) { alert("Book not found in library."); }
+    }
+
+</script>
+</body>
+</html>
